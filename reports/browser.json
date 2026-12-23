@@ -1,0 +1,15 @@
+{
+  "batchMeanP95ms": 0.0010000002384185792,
+  "checksum": 368526.47049875424,
+  "chromium": "159.0.8154.113",
+  "architecture": "arm64",
+  "consoleErrors": [],
+  "widths": [
+    320,
+    390,
+    768,
+    980,
+    1366
+  ],
+  "modelsPerCall": 2
+}

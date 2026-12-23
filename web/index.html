@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f3">
+<meta name="description" content="Make a pet portrait into a rescue fundraiser. Local photo coaching, fictional campaigns and a sponsor sandbox.">
+<title>PawYield Studio · Photo coach & rescue fundraisers</title>
+<link rel="icon" href="assets/paw.svg"><link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#studio"><img src="assets/paw.svg" width="37" alt="">PawYield</a>
+<nav aria-label="Tools">
+<a href="#studio"><i data-i="camera"></i>PawScore</a>
+<a href="#rescue"><i data-i="heart"></i>Rescue board</a>
+<a href="#match"><i data-i="shield"></i>Sponsor match</a>
+<a href="#lab"><i data-i="graph"></i>Cost lab</a>
+</nav>
+<button id="about" class="quiet"><span class="dot"></span>Sandbox<i data-i="help"></i></button>
+</div></header>
+<main class="wrap">
+<div id="notice" role="alert" hidden></div>
+<noscript>Enable JavaScript to run the local models.</noscript>
+<section id="studio">
+<div class="pagehead"><div><h1>PawScore Studio <i data-i="rays"></i></h1>
+<p>Get photo tips and turn your pet’s portrait into a rescue fundraiser.</p></div>
+<button class="primary" id="upload"><i data-i="upload"></i>Upload photo</button>
+<input id="file" type="file" hidden accept="image/jpeg,image/png,image/webp,image/avif,image/gif">
+</div>
+<div class="duo studio">
+<article class="panel photos">
+<div id="drop"><img id="portrait" alt="Selected pet portrait">
+<span class="tag" id="source">Sample photo</span>
+<div class="caption"><div><strong id="petTitle"></strong><span id="petNote"></span></div>
+<button class="circle" id="expand" aria-label="View full photo"><i data-i="expand"></i></button></div>
+<div class="dropping">Drop your photo here</div>
+</div>
+<div class="samples"><span>Try a sample</span><div id="thumbs"></div></div>
+</article>
+<article class="panel analysis">
+<div class="row"><h2>Photo analysis</h2><small class="local"><i data-i="lock"></i>On device</small></div>
+<div class="breakdown">
+<div id="ring"><strong id="score" aria-live="polite">–</strong><span id="scoreLabel">Train mean</span></div>
+<div id="bars"></div>
+</div>
+<h3>Photo checks</h3><div id="tips"></div>
+<small id="scoreNote" aria-live="polite"></small>
+<details id="manual"><summary>Enter photo details</summary>
+<p id="raw"></p><p>The bars use pixel measurements. Only the 12 details below affect the estimate. Unknowns use training averages. The model failed to beat the average on RMSE.</p><div class="fields" id="flags"></div></details>
+</article></div>
+<div class="promo">
+<div class="stamp"><img id="mini" alt=""><i data-i="heart"></i></div>
+<div><h2>Give this photo a purpose</h2><p>Make a free share card and add an optional rescue tip.</p></div>
+<button id="card" class="primary"><i data-i="sparkle"></i>Create share card</button>
+</div>
+<p class="footnote">Drop a photo onto the preview or upload a JPG, PNG, WebP, AVIF or GIF up to 20 MB. Photos stay in this tab.</p>
+</section>
+<section id="rescue" hidden>
+<div class="pagehead"><div><h1>Rescue board</h1><p>Fictional profiles based on PetFinder cohorts. Each n counts the listings behind a profile.</p></div>
+<label>Sort by<select id="sort"><option value="risk">Long-stay risk</option><option value="rotate">Rotate spotlight</option><option value="gap">Funding gap</option></select></label></div>
+<div class="info"><i data-i="heart"></i><span>90-day risk helps prioritize outreach. The model missed many pets without photos and overestimated older pets’ risk. Rotate the spotlight and never deny care based on a score.</span></div>
+<div class="catalog" id="pets"></div>
+</section>
+<section id="match" hidden>
+<div class="pagehead"><div><h1>Sponsor match</h1><p>Try a simulated PawWalk and see how suspicious activity affects the food fund.</p></div>
+<button id="reset" class="secondary"><i data-i="reset"></i>Reset demo</button></div>
+<div class="duo">
+<article class="panel pad challenge">
+<div class="row"><h2>Walk for kibble</h2><span class="tag">Sandbox</span></div>
+<p>Each approved check-in adds RM 0.50 to a pooled shelter food fund. This demo simulates movement.</p>
+<div class="trail"><img src="assets/4.jpg" alt="Puppy resting"><div><b id="steps">0 / 3</b><span>Trail markers</span></div><button id="walk" class="primary">Next marker</button></div>
+<small>Pass three markers for one simulated supporter action.</small>
+<div class="big" id="matched">RM 0.00</div>
+<div class="row"><b>Food fund</b><span>RM 200 cap</span></div><progress id="pot" max="200" value="0"></progress>
+<div class="row"><span id="approved"></span><span id="held"></span></div>
+</article>
+<article class="panel pad">
+<div class="row"><h2>Bot guard</h2><i data-i="shield"></i></div>
+<p>Try the review rules with a test session. A bot burst simulates 20 attempts.</p>
+<div class="controls"><button class="primary" id="human">Human supporter</button><button class="secondary" id="bot">Bot burst ×20</button></div>
+<div class="big" id="saved">RM 0.00</div><b>Bot matches held for review</b>
+<p>Review repeated payloads, fast uniform taps or conflicting device signals. A flag is never proof of fraud.</p>
+<small>Signals use timing entropy, rapid events, implausible scroll or canvas states and duplicate payloads.</small>
+</article></div>
+<article class="panel pad log"><h2>Live review log</h2><div id="events" aria-live="polite"></div></article>
+<p class="footnote">Fixed rules for simulated sessions only. Client-side checks can be bypassed. Real sponsors would require an authenticated ledger, independent verification, duplicate controls and appeals.</p>
+</section>
+<section id="lab" hidden>
+<div class="pagehead"><div><h1>Cost lab</h1><p>Explore monthly funding for 1,000 active users. All figures are illustrative.</p></div></div>
+<div class="duo">
+<article class="panel pad"><h2>Funding assumptions</h2><div class="controls" id="scenarios"></div>
+<div class="sliders">
+<label>Tip conversion <output id="oRate"></output><input id="rate" type="range" min="0" max="10" step=".1" value="3"></label>
+<label>Average tip <output id="oTip"></output><input id="tip" type="range" min="1" max="20" step=".5" value="5"></label>
+<label>Sponsor CPM <output id="oCpm"></output><input id="cpm" type="range" min="0" max="1000" step="10" value="500"></label>
+<label>Hosting + inference <output id="oCost"></output><input id="cost" type="range" min="0" max=".05" step=".01" value="0"></label>
+</div></article>
+<article class="panel pad"><h2>Monthly funds · USD</h2><div class="big" id="gross"></div>
+<div class="allocation" id="allocation"></div><div id="money"></div></article>
+</div>
+<p class="footnote">Assume RM 4 per USD, board gifts of RM 45 at half the tip conversion rate, and 400 verified actions at the selected RM per 1,000 actions, capped at RM 200. A 10% share covers assumed fees of 3% + $0.30 per personal gift. All sponsor funds go to care. Browser inference and static demo hosting assume free-tier limits. Staff and production controls are excluded.</p>
+<article class="panel pad duo widget"><div><h2>Profile widget</h2><p>Embed a fictional rescue card with a link to the sandbox board.</p>
+<code id="snippet"></code><button class="secondary" id="copy"><i data-i="copy"></i>Copy script</button></div><div id="preview"></div></article>
+</section>
+</main>
+<footer class="wrap"><span id="provenance">Loading local models…</span><span>Sandbox only · No payments or transfers</span></footer>
+<dialog id="modal"><button class="circle" id="close" aria-label="Close dialog">×</button><div id="content"></div></dialog>
+<script src="widget.js" data-target="preview" defer></script>
+</body></html>
